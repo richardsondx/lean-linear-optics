@@ -47,8 +47,8 @@ Thirteen named theorems, all inside the axiom allowlist. Each one depends on exa
 
 Two statements sit in the same file, stated and not proved:
 
-- `KnillCZStatement`: a recorded schema form of the Knill controlled-Z class, OpenRSI discovery D23. `Ancilla`, `CZGate`, and the success probability `p` are parameters. The schema says: with the ancilla record in place, the gate action holds and the success probability is 1/4, the value of the original scheme of Knill 2001.
-- `TypeIIFusionStatement`: a recorded schema form of the Type-II fusion class, part of the OpenRSI discovery class D23, D26, D36, D39, D40, D41, D42. `BellPair`, `Fusion`, and the success probability `p` are parameters. The schema says: from a Bell pair record, the fusion record holds and the success probability is 1/2.
+- `KnillCZStatement`: a recorded schema form of the Knill controlled-Z class, OpenRSI discovery D23. `Ancilla`, `CZGate`, and the success probability `p` are parameters. The schema says: with the ancilla record in place, the gate action holds and the success probability is 1/4. The 1/4 value is the success probability of the nonlinear sign gate in Knill, Laflamme, and Milburn 2001. Knill, Quantum gates using linear optics and postselection, Physical Review A 66 (2002), gives a postselected controlled-Z gate with success probability 2/27.
+- `TypeIIFusionStatement`: a recorded schema form of the Type-II fusion class, part of the OpenRSI discovery class D23, D26, D36, D39, D40, D41, D42. `BellPair`, `Fusion`, and the success probability `p` are parameters. `BellPair` is a record of one photon from each of two separate entangled resources. The schema says: from that record, the fusion record holds and the success probability is 1/2.
 
 Lean exits 0, no sorry, no admit.
 
@@ -85,12 +85,12 @@ Every file must pass with exit 0. Every file must have no sorry. Every file may 
 
 - Every item needs Lean exit 0, no sorry, and only three axioms: propext, Classical.choice, and Quot.sound.
 - A definition with no theorem is a definition. We label a theorem about algebra as algebra.
-- We claim no proof unless Lean checks it. Each gap file lists every hypothesis with no Lean proof. For each one, it names the paper and theorem that prove it in mathematics. If no paper proves it, the file says `open`.
+- We claim no proof unless Lean checks it. Each gap file lists every hypothesis with no Lean proof. For each one, it names a paper and the result or construction it covers. If no paper covers it, the file says `open`.
 - AI tools draft the Lean code. Lean checks every claim. An independent judge pass checks each claim against the files. A human approves each push.
 
 ## Prior work
 
-Physlib holds no linear optics file, no beam splitter file, and no Knill file. Its Optics folder sits at the classical level: Basic.lean, Frequency.lean, Wavelength.lean, and Polarization/Basic.lean. Its boson files are the Higgs boson files and the QFT field operator files. Mathlib holds none of these terms either. Its one Hong hit is an author name in a file header. This project is the first Lean library in either collection that builds the two mode amplitude class of linear optics and states the discovery class in schema form. The audit is in the expansion run workspace, file evidence/audit-v4.txt.
+Physlib holds no linear optics file, no beam splitter file, and no Knill file. Its Optics folder sits at the classical level: Basic.lean, Frequency.lean, Wavelength.lean, and Polarization/Basic.lean. Its boson files are the Higgs boson files and the QFT field operator files. Mathlib holds none of these terms either. Its one Hong hit is an author name in a file header. This project builds the two mode amplitude class of linear optics and states the discovery class in schema form. The audit is in the expansion run workspace, file evidence/audit-v4.txt. The audit is the scope for the counts in this section.
 
 ## Citing the project
 

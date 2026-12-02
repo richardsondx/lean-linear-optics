@@ -34,14 +34,18 @@ amplitudes.
 Hong, Ou, and Mandel observed the coincidence dip in 1987.
 Knill, Laflamme, and Milburn showed in 2001 that linear
 optics with ancilla photons and measurement gives quantum
-computation. Knill gave the controlled-Z gate class in 2001,
-with success probability 1/4 in the original scheme.
+computation. Their 2001 paper gives the nonlinear sign
+gate, with success probability 1/4. Knill's single author
+paper, Quantum gates using linear optics and postselection,
+Physical Review A 66 (2002), gives a postselected
+controlled-Z gate, with success probability 2/27.
 
 The OpenRSI discovery class named as background: D23, D26,
 D36, D39, D40, D41, D42. That class covers the Knill CZ
-gate, Bell pair generation, GHZ generation, and Type-II
-fusion, all proved in Lean by OpenRSI agents. None of that
-work is in this program, and this file claims none of it.
+gate, Bell pair generation, GHZ measurement and generation,
+and Type-II fusion. The class is background named from the
+OpenRSI discovery list. None of that work is in this
+program, and this file claims none of it.
 This file states two members of the class as recorded schema
 forms and names the rest in GAP.md.
 
@@ -106,20 +110,25 @@ for the ancilla photon and measurement record, `CZGate` is
 the parameter for the controlled-Z action on the two target
 modes, and `p` is the success probability parameter. The
 schema says: with the ancilla record in place, the gate
-action holds and the success probability is 1/4, the value
-of the original scheme. Source: Knill 2001, and Knill,
-Laflamme, and Milburn 2001. The OpenRSI discovery id for
-this class is D23. This file does not prove this statement.
-The gate construction at field level is GAP item G2. -/
+action holds and the success probability is 1/4. The 1/4
+value is the success probability of the nonlinear sign gate
+in Knill, Laflamme, and Milburn, Nature 409 (2001). Knill,
+Quantum gates using linear optics and postselection,
+Physical Review A 66 (2002), gives a postselected
+controlled-Z gate with success probability 2/27. The
+OpenRSI discovery id for this class is D23. This file does
+not prove this statement. The gate construction at field
+level is GAP item G2. -/
 def KnillCZStatement (Ancilla CZGate : Prop) (p : ℝ) : Prop :=
   Ancilla → CZGate ∧ p = 1 / 4
 
 /-- A recorded schema form of the Type-II fusion class,
 over named parameters. `BellPair` is the parameter for the
-input Bell pair record, `Fusion` is the parameter for the
-fusion measurement record on two modes, and `p` is the
-success probability parameter. The schema says: from a Bell
-pair record, the fusion record holds and the success
+input record of one photon from each of two separate
+entangled resources, `Fusion` is the parameter for the
+fusion measurement record on the two photons, and `p` is
+the success probability parameter. The schema says: from
+that record, the fusion record holds and the success
 probability is 1/2, the value of the standard Type-II
 fusion gate. Source: Browne and Rudolph 2005. This class
 is part of the OpenRSI discovery class D23, D26, D36, D39,
